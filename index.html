@@ -1,0 +1,98 @@
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Nixle v0.1.0</title>
+  <link rel="stylesheet" href="./stylesheets/index.css">
+</head>
+
+<body>
+  <h1 class="title">Nixle <span class="code">v0.1.0</span></h1>
+
+  <div class="center">
+    <div class="image-container hint">
+      <p class="loading">Click <span class="code">reset</span> first</p>
+    </div>
+
+    <div class="guessline">
+      <input type="text" id="guess">
+      <button class="btn" id="check" onclick="checkGuess()">Check</button>
+    </div>
+
+    <div class="util">
+      <button class="btn" onclick="loadHint()">Reset</button>
+    </div>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+        const imageSources = [
+          "arch.png",
+          "arco.png",
+          "artix.png",
+          "debian.png",
+          "devuan.png",
+          "endeavour.png",
+          "garuda.png",
+          "mint.png",
+          "opensuse.png",
+          "slackware.png",
+          "truenas.png",
+          "void.png",
+          "zorin.png",
+        ];
+
+        let currentImageName = "";
+    
+        function loadHint() {
+            result.textContent = "";
+            guess.value = "";
+
+            const imageContainer = document.querySelector('.image-container');
+            const loadingText = document.querySelector('.loading');
+            
+            if (loadingText) {
+                loadingText.textContent = "Loading image...";
+            }
+
+            const randomIndex = Math.floor(Math.random() * imageSources.length);
+            currentImageName = imageSources[randomIndex].replace('.png', '');
+            const imageUrl = 'hints/' + imageSources[randomIndex];
+            
+            const img = new Image();
+            img.src = imageUrl;
+            img.alt = "Operating system hint";
+            img.onload = function() {
+                imageContainer.innerHTML = '';
+                imageContainer.appendChild(img);
+            };
+        }
+
+        function checkGuess() {
+            const guess = document.getElementById('guess').value.trim().toLowerCase();
+            const result = document.getElementById('result');
+            
+            if (!currentImageName) {
+                result.textContent = "take a hint";
+                return;
+            }
+            
+            if (guess === currentImageName.toLowerCase()) {
+                result.textContent = "correct";
+            } else {
+                result.textContent = "incorrect";
+            }
+        }
+
+        var input = document.getElementById("guess");
+
+        input.addEventListener("keypress", function(event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("check").click();
+          }
+        });
+    </script>
+</body>
+
+</html> 
